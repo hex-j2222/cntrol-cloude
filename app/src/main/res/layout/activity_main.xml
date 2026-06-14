@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- خلفية سوداء كاملة -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--        الشريط العلوي                      -->
+    <!-- ══════════════════════════════════════════ -->
+
+    <!-- يسار: زر دائري رمادي داكن (scan/target icon) -->
+    <ImageButton
+        android:id="@+id/btn_scan"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_circle_dark"
+        android:contentDescription="scan"
+        android:padding="11dp"
+        android:src="@drawable/ic_scan_target"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- يمين: زر القائمة دائري رمادي داكن (ثلاثة خطوط) -->
+    <ImageButton
+        android:id="@+id/btn_menu"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_circle_dark"
+        android:contentDescription="menu"
+        android:padding="13dp"
+        android:src="@drawable/ic_menu_lines"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- وسط-يمين: pill "اشترك في Plus ✦" -->
+    <LinearLayout
+        android:id="@+id/btn_plus"
+        android:layout_width="wrap_content"
+        android:layout_height="42dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_pill_dark"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        app:layout_constraintEnd_toStartOf="@id/btn_menu"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- نجمة ✦ زرقاء-بنفسجية -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:text="✦"
+            android:textColor="#7C6FE0"
+            android:textSize="13sp" />
+
+        <!-- نص Plus أبيض -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:text="Plus"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- نص "في" -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" في"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp" />
+
+        <!-- نص "اشترك" -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" اشترك"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp" />
+
+    </LinearLayout>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--     الخيارات الثلاثة العائمة (أسفل يمين) -->
+    <!-- ══════════════════════════════════════════ -->
+
+    <!-- خيار 1: أنشئ صورة + أيقونة صورة -->
+    <LinearLayout
+        android:id="@+id/opt_image"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="10dp"
+        android:background="@android:color/transparent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@id/opt_write"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:text="أنشئ صورة"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <!-- أيقونة صورة: مربع بزاوية مستديرة + جبل صغير -->
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:contentDescription="image"
+            android:src="@drawable/ic_photo" />
+    </LinearLayout>
+
+    <!-- خيار 2: الكتابة أو التحرير + أيقونة قلم -->
+    <LinearLayout
+        android:id="@+id/opt_write"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="10dp"
+        android:background="@android:color/transparent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@id/opt_search"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:text="الكتابة أو التحرير"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <!-- أيقونة قلم مائل -->
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:contentDescription="write"
+            android:src="@drawable/ic_pencil" />
+    </LinearLayout>
+
+    <!-- خيار 3: ابحث عن شيء ما + أيقونة كرة أرضية -->
+    <LinearLayout
+        android:id="@+id/opt_search"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="14dp"
+        android:background="@android:color/transparent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@id/bottom_bar"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:text="ابحث عن شيء ما"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <!-- أيقونة كرة أرضية -->
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:contentDescription="search"
+            android:src="@drawable/ic_globe" />
+    </LinearLayout>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--        شريط الإدخال السفلي                -->
+    <!-- ══════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/bottom_bar"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/bg_bottom_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- زر الموجات الصوتية (أزرق دائري) -->
+        <ImageButton
+            android:id="@+id/btn_voice"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_circle_blue"
+            android:contentDescription="voice"
+            android:padding="11dp"
+            android:src="@drawable/ic_waveform" />
+
+        <!-- حقل النص (يمتد) -->
+        <TextView
+            android:id="@+id/tv_hint"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:paddingEnd="10dp"
+            android:text="اطرح سؤالك"
+            android:textColor="#666666"
+            android:textSize="16sp" />
+
+        <!-- مربع إيقاف رمادي صغير -->
+        <ImageButton
+            android:id="@+id/btn_mic"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="mic"
+            android:padding="6dp"
+            android:src="@drawable/ic_microphone" />
+
+        <!-- زر + دائري -->
+        <ImageButton
+            android:id="@+id/btn_add"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="add"
+            android:padding="4dp"
+            android:src="@drawable/ic_plus_circle" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
